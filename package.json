@@ -1,0 +1,27 @@
+{
+  "name": "ask-hamza",
+  "version": "1.0.0",
+  "private": true,
+  "description": "RAG-powered interactive resume: recruiters ask questions, an agent answers from Muhammad Hamza's verified experience.",
+  "scripts": {
+    "predev": "tsx scripts/build-index.ts",
+    "dev": "next dev",
+    "prebuild": "tsx scripts/build-index.ts",
+    "build": "next build",
+    "start": "next start",
+    "embed": "tsx scripts/embed.ts",
+    "eval": "tsx scripts/eval-retrieval.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "tsx": "^4.23.15",
+    "typescript": "^5"
+  }
+}

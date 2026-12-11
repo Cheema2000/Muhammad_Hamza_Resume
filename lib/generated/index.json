@@ -1,0 +1,194 @@
+[
+ {
+  "id": "profile--overview",
+  "doc": "Profile",
+  "section": "Overview",
+  "text": "Profile > Overview\nMuhammad Hamza is a software engineer based in St. John's, Newfoundland and Labrador, Canada. He holds an M.A.Sc. in Computer Engineering from Memorial University of Newfoundland (2023–2025). He is targeting Applied AI, AI engineering, full-stack and iOS/mobile software roles.\n\nProfessionally he has worked as an iOS software engineer consultant at CGI (Swift, Xcode, QA, Azure DevOps) and as a software engineer at Lads Technologies in Pakistan (REST APIs, data validation, Android with Kotlin). On his own time he builds AI applications: agent workflows with the Claude API and MCP, data pipelines in Python, and learning projects in Java, C#/.NET and Unity."
+ },
+ {
+  "id": "profile--current-status-and-availability",
+  "doc": "Profile",
+  "section": "Current status and availability",
+  "text": "Profile > Current status and availability\nHis consulting contract with CGI ended in December 2026, so he is available for new roles now. He is based in St. John's, NL. Questions about relocation, remote work, salary expectations, start date or work authorization should be confirmed directly with Muhammad by email."
+ },
+ {
+  "id": "profile--contact",
+  "doc": "Profile",
+  "section": "Contact",
+  "text": "Profile > Contact\n- Email: muhammadhamzacheema786@gmail.com\n- GitHub: github.com/Cheema2000\n- LinkedIn: linkedin.com/in/muhammad-hamza-bsa\n- Location: St. John's, NL, Canada"
+ },
+ {
+  "id": "profile--what-he-is-looking-for",
+  "doc": "Profile",
+  "section": "What he is looking for",
+  "text": "Profile > What he is looking for\nMuhammad is looking for software engineering roles where he can build AI-assisted products and tools: Applied AI or AI engineer roles, full-stack or backend roles using Python or TypeScript, and iOS/mobile roles. He has a long-standing interest in AI tooling, automation and agentic workflows."
+ },
+ {
+  "id": "professional-experience--cgi-software-engineer-consultant-may-2026-dec-2026",
+  "doc": "Professional experience",
+  "section": "CGI — Software Engineer, Consultant (May 2026 – Dec 2026)",
+  "text": "Professional experience > CGI — Software Engineer, Consultant (May 2026 – Dec 2026)\nLocation: St. John's, NL. Paid employment.\nMuhammad was placed at a client site on a three-person team maintaining an existing iOS financing application.\n- Developed features and fixed bugs in the client's iOS app using Swift and Xcode.\n- Did QA work alongside development: testing changes and verifying fixes.\n- Corrected a brand-specific change that had unintentionally affected other brands' forms in the app, then ran cross-brand testing to confirm the fix worked for every brand.\n- Tracked work through Azure DevOps as part of the team's development workflow.\nThe client work is confidential, so details beyond this are not shared. He did not lead the project, administer CI/CD pipelines or own production deployments."
+ },
+ {
+  "id": "professional-experience--lads-technologies-software-engineer-jan-2022-dec-2022",
+  "doc": "Professional experience",
+  "section": "Lads Technologies — Software Engineer (Jan 2022 – Dec 2022)",
+  "text": "Professional experience > Lads Technologies — Software Engineer (Jan 2022 – Dec 2022)\nLocation: Rawalpindi, Pakistan. Paid employment.\n- Built REST APIs and data validation for full-stack applications.\n- Developed Android features in Kotlin using the MVVM architecture."
+ },
+ {
+  "id": "professional-experience--total-professional-experience",
+  "doc": "Professional experience",
+  "section": "Total professional experience",
+  "text": "Professional experience > Total professional experience\nAbout 1 year at Lads Technologies (2022) plus about 8 months at CGI (2026): roughly 1 year 8 months of paid software engineering experience. Between 2023 and 2025 he completed his master's degree in Computer Engineering at Memorial University."
+ },
+ {
+  "id": "ai-projects--ai-job-application-agent-personal-project",
+  "doc": "AI projects",
+  "section": "AI Job Application Agent (personal project)",
+  "text": "AI projects > AI Job Application Agent (personal project)\nStack: React, TypeScript, Node.js, Python, Claude API, MCP, WebSockets.\n- A full-stack application that runs a multi-agent Claude pipeline (three agents) to tailor job applications from a candidate profile.\n- Streams agent progress to a React/TypeScript user interface over a Node.js WebSocket API.\n- Gives the agents profile-based context and tools through the Model Context Protocol (MCP).\n- Built with Claude Code as his AI pair-programming tool. He has also planned an AWS deployment and is exploring turning it into a product."
+ },
+ {
+  "id": "ai-projects--ai-data-analytics-agent-personal-project",
+  "doc": "AI projects",
+  "section": "AI Data Analytics Agent (personal project)",
+  "text": "AI projects > AI Data Analytics Agent (personal project)\nStack: Python, pandas, LLM tool use.\n- An agent that answers natural-language questions over tabular data by calling Python data-processing tools.\n- He evaluated the agent's answers for accuracy against expected results."
+ },
+ {
+  "id": "ai-projects--ask-hamza-this-rag-resume-site-personal-project",
+  "doc": "AI projects",
+  "section": "Ask Hamza — this RAG resume site (personal project)",
+  "text": "AI projects > Ask Hamza — this RAG resume site (personal project)\nStack: Next.js, TypeScript, Claude API, retrieval-augmented generation.\n- The site you are using: his experience is split into a knowledge base, each question retrieves the most relevant chunks with BM25 keyword search (optionally fused with vector embeddings), and Claude answers only from those chunks and shows its sources.\n- Guardrails: the assistant refuses to invent facts and points recruiters to email for anything not in the knowledge base."
+ },
+ {
+  "id": "ai-projects--licence-plate-detection-and-recognition-course-project",
+  "doc": "AI projects",
+  "section": "Licence Plate Detection and Recognition (course project)",
+  "text": "AI projects > Licence Plate Detection and Recognition (course project)\nStack: Python, TensorFlow.\n- A computer-vision model that detects licence plates in images and reads their characters."
+ },
+ {
+  "id": "engineering-projects--miniexchange-java-order-matching-engine-personal-learning-project-in-progress",
+  "doc": "Engineering projects",
+  "section": "MiniExchange — Java order-matching engine (personal learning project, in progress)",
+  "text": "Engineering projects > MiniExchange — Java order-matching engine (personal learning project, in progress)\nStack: Java 21, JUnit, Git, Docker, Linux CLI, Claude Code.\n- An immutable, validated Order model; prices and quantities are stored as long integers in minor units (cents) to avoid floating-point rounding errors.\n- An OrderBook that finds the best bid and ask by price-time priority (highest bid, lowest ask, earlier order wins ties); internal order lists are exposed only as read-only views.\n- 7 JUnit unit tests covering input validation, routing by side, read-only access and tie-breaking. The tie-break tests add orders in reverse time order so they cannot pass by accident.\n- Runs in a Linux Docker container (JDK 21) to confirm it behaves the same on macOS and Linux.\n- Analysed exchange-style logs with grep/cut/sort/uniq pipelines to count order rejections by reason.\n- Uses Claude Code as a mentor: a CLAUDE.md file defines the workflow (he writes the code; Claude explains, reviews and sets tasks).\n- Planned next steps: MySQL persistence and AWS deployment."
+ },
+ {
+  "id": "engineering-projects--harborsafe-boat-handling-simulator-with-reporting-personal-project",
+  "doc": "Engineering projects",
+  "section": "HarborSafe — boat-handling simulator with reporting (personal project)",
+  "text": "Engineering projects > HarborSafe — boat-handling simulator with reporting (personal project)\nStack: Unity, C#, ASP.NET Core, SQL Server, Docker, JavaScript, PHP, Moodle.\nRepository: github.com/Cheema2000/HarbourSafe\n- A Unity C# simulator that captures run telemetry (speed, heading, throttle, rudder) and scores each run on entry speed and heading.\n- Posts the results as JSON to an ASP.NET Core API that saves them to SQL Server running in Docker, using parameterized queries.\n- A JavaScript dashboard shows the runs.\n- A Moodle 4.5 local plugin written in PHP (with a view capability and PHPUnit tests) reports the runs inside the learning platform. He learned PHP and Moodle plugin development within days to build it."
+ },
+ {
+  "id": "engineering-projects--payroll-etl-pipeline-personal-project",
+  "doc": "Engineering projects",
+  "section": "Payroll ETL Pipeline (personal project)",
+  "text": "Engineering projects > Payroll ETL Pipeline (personal project)\nStack: Python, pandas, pytest.\n- Processes 1,030 payroll records with validation rules and pytest test coverage."
+ },
+ {
+  "id": "engineering-projects--loan-and-expense-management-api-learning-project-in-progress",
+  "doc": "Engineering projects",
+  "section": "Loan and Expense Management API (learning project, in progress)",
+  "text": "Engineering projects > Loan and Expense Management API (learning project, in progress)\nStack: C#, ASP.NET.\n- A .NET backend learning project built to grow his C#/.NET skills."
+ },
+ {
+  "id": "engineering-projects--business-systems-analysis-portfolio",
+  "doc": "Engineering projects",
+  "section": "Business systems analysis portfolio",
+  "text": "Engineering projects > Business systems analysis portfolio\n- A 7-deliverable business systems analysis (BSA) portfolio for an Employee Leave Management System (github.com/Cheema2000/Leave_Management_System).\n- BI dashboards in Power BI and Tableau (Tableau Public profile: public.tableau.com/app/profile/muhammad.hamza3770)."
+ },
+ {
+  "id": "skills--languages",
+  "doc": "Skills",
+  "section": "Languages",
+  "text": "Skills > Languages\nPython, TypeScript, JavaScript, Swift, Kotlin, Java, C#, SQL, PHP.\nProfessional (paid) use: Swift at CGI; Kotlin and REST API work at Lads Technologies. Python, TypeScript, Java, C# and PHP are used in personal, course and learning projects."
+ },
+ {
+  "id": "skills--ai-and-machine-learning",
+  "doc": "Skills",
+  "section": "AI and machine learning",
+  "text": "Skills > AI and machine learning\nClaude API, agent workflows and multi-agent pipelines, Model Context Protocol (MCP), LLM tool use, retrieval-augmented generation (RAG), evaluating LLM answers, TensorFlow, scikit-learn. All of his AI work is in personal and course projects rather than paid roles."
+ },
+ {
+  "id": "skills--backend-and-data",
+  "doc": "Skills",
+  "section": "Backend and data",
+  "text": "Skills > Backend and data\nFastAPI, Node.js, ASP.NET Core, REST APIs, WebSockets, SQLAlchemy, PostgreSQL, SQLite, SQL Server, pandas, NumPy, ETL pipelines."
+ },
+ {
+  "id": "skills--frontend-and-mobile",
+  "doc": "Skills",
+  "section": "Frontend and mobile",
+  "text": "Skills > Frontend and mobile\nReact, Next.js, SwiftUI, Xcode (iOS), Android with Kotlin and MVVM."
+ },
+ {
+  "id": "skills--testing-and-quality",
+  "doc": "Skills",
+  "section": "Testing and quality",
+  "text": "Skills > Testing and quality\npytest, JUnit, PHPUnit, manual and cross-brand QA testing on a production iOS app at CGI."
+ },
+ {
+  "id": "skills--tools-cloud-and-devops",
+  "doc": "Skills",
+  "section": "Tools, cloud and DevOps",
+  "text": "Skills > Tools, cloud and DevOps\nGit, Azure DevOps, Docker, Linux command line, Claude Code, Cursor, Microsoft Azure fundamentals (AZ-900 certified)."
+ },
+ {
+  "id": "skills--data-and-business-analysis",
+  "doc": "Skills",
+  "section": "Data and business analysis",
+  "text": "Skills > Data and business analysis\nPower BI, Tableau (Tableau Desktop Specialist), business systems analysis deliverables (requirements, stakeholder registers, process maps)."
+ },
+ {
+  "id": "skills--how-he-works-with-ai-tools",
+  "doc": "Skills",
+  "section": "How he works with AI tools",
+  "text": "Skills > How he works with AI tools\nHe uses Claude Code daily as a pair programmer and mentor: CLAUDE.md project instructions, plan-before-code, custom slash commands, hooks and subagents. He keeps himself as the author of the code and uses AI for review, explanation and testing."
+ },
+ {
+  "id": "education-and-certifications--education",
+  "doc": "Education and certifications",
+  "section": "Education",
+  "text": "Education and certifications > Education\n- M.A.Sc. in Computer Engineering — Memorial University of Newfoundland, St. John's, NL (2023–2025).\n- B.Sc. in Information Technology — Arid University, Pakistan (2018–2022)."
+ },
+ {
+  "id": "education-and-certifications--certifications",
+  "doc": "Education and certifications",
+  "section": "Certifications",
+  "text": "Education and certifications > Certifications\n- Microsoft Certified: Azure Fundamentals (AZ-900) — Microsoft, October 2026.\n- Claude Code 101 — Claude Academy (Anthropic), November 2026.\n- Claude Platform 101 — Claude Academy (Anthropic), December 2026.\n- Tableau Desktop Specialist — Tableau."
+ },
+ {
+  "id": "education-and-certifications--currently-learning",
+  "doc": "Education and certifications",
+  "section": "Currently learning",
+  "text": "Education and certifications > Currently learning\n- Azure Developer Associate (AZ-204) is his planned next certification; it is not completed.\n- Java backend development through the MiniExchange project, and C#/.NET through the Loan and Expense Management API.\n- Daily practice in AI engineering and coding-interview problems."
+ },
+ {
+  "id": "recruiter-faq--why-should-we-hire-him-for-an-ai-role",
+  "doc": "Recruiter FAQ",
+  "section": "Why should we hire him for an AI role?",
+  "text": "Recruiter FAQ > Why should we hire him for an AI role?\nHe combines paid software engineering experience (shipping and testing changes on a production iOS app at CGI; APIs and Android at Lads Technologies) with hands-on AI application building: a multi-agent Claude application using MCP and WebSockets, a data-analysis agent with answer evaluation, and this RAG site. He holds a master's in Computer Engineering and two Anthropic Claude Academy certificates."
+ },
+ {
+  "id": "recruiter-faq--what-is-his-strongest-example-of-debugging-and-quality",
+  "doc": "Recruiter FAQ",
+  "section": "What is his strongest example of debugging and quality?",
+  "text": "Recruiter FAQ > What is his strongest example of debugging and quality?\nAt CGI, a brand-specific change in the client's iOS app unintentionally affected other brands' forms. He corrected the change and then tested across every brand to confirm the fix, which is a good example of thinking about the side effects of a change, not only the change itself."
+ },
+ {
+  "id": "recruiter-faq--how-quickly-does-he-learn-new-technologies",
+  "doc": "Recruiter FAQ",
+  "section": "How quickly does he learn new technologies?",
+  "text": "Recruiter FAQ > How quickly does he learn new technologies?\nFor the HarborSafe project he learned PHP and Moodle plugin development within days, then built a Moodle 4.5 plugin with a capability check and PHPUnit tests. He has also picked up Java (MiniExchange), C#/ASP.NET Core and Unity through self-directed projects."
+ },
+ {
+  "id": "recruiter-faq--how-does-he-work-in-a-team",
+  "doc": "Recruiter FAQ",
+  "section": "How does he work in a team?",
+  "text": "Recruiter FAQ > How does he work in a team?\nAt CGI he worked on a three-person team at a client site, tracking work in Azure DevOps and pairing development with QA. Specific references and team feedback should be requested from him directly."
+ },
+ {
+  "id": "recruiter-faq--questions-this-assistant-cannot-answer",
+  "doc": "Recruiter FAQ",
+  "section": "Questions this assistant cannot answer",
+  "text": "Recruiter FAQ > Questions this assistant cannot answer\nSalary expectations, work authorization or visa questions, relocation, references, notice period and interview scheduling are not covered here. Please email Muhammad at muhammadhamzacheema786@gmail.com."
+ }
+]
