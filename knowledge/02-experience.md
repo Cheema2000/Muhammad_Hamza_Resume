@@ -7,6 +7,10 @@ Muhammad was placed at a client site on a three-person team maintaining an exist
 - Did QA work alongside development: testing changes and verifying fixes.
 - Corrected a brand-specific change that had unintentionally affected other brands' forms in the app, then ran cross-brand testing to confirm the fix worked for every brand.
 - Tracked work through Azure DevOps as part of the team's development workflow.
+- Developed and tested features for a production client iPad financing app in Swift, covering both QA and development
+- Fixed a form update that reached unintended brands, testing the impact and shipping a corrected fix within one day
+- Fixed a failing Azure DevOps iOS build by finding the pipeline agent still targeted “iOS latest” after an Xcode change
+- Documented defects with exact repro steps, screenshots and screen recordings; wrote the team’s iOS onboarding guide
 The client work is confidential, so details beyond this are not shared. He did not lead the project, administer CI/CD pipelines or own production deployments.
 
 ## Lads Technologies — Software Engineer (Jan 2022 – Dec 2022)
