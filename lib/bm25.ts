@@ -17,6 +17,7 @@ const SYNONYMS: Record<string, string[]> = {
   ml: ["machine", "learning", "tensorflow"],
   llm: ["claude", "agent", "ai"],
   genai: ["claude", "llm", "agent", "ai"],
+  mcp: ["model", "context", "protocol"],
   rag: ["retrieval", "augmented", "generation"],
   agentic: ["agent", "workflows"],
   frontend: ["react", "next", "typescript"],
@@ -48,13 +49,14 @@ const SYNONYMS: Record<string, string[]> = {
   databases: ["sql", "postgresql", "sqlite"],
   python: ["pandas", "fastapi"],
   java: ["miniexchange", "junit"],
-  dotnet: ["net", "c", "asp"],
+  csharp: ["harborsafe", "unity", "asp"],
+  dotnet: ["net", "csharp", "asp"],
 };
 
 export function tokenize(text: string): string[] {
   return text
     .toLowerCase()
-    .replace(/c#/g, "csharp c")
+    .replace(/c#/g, " csharp ")
     .replace(/\.net/g, " net dotnet")
     .split(/[^a-z0-9]+/)
     .filter((t) => t && !STOP.has(t))

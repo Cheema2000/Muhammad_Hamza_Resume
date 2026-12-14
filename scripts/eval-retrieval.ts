@@ -2,7 +2,10 @@
 // typical recruiter questions? Run with `npm run eval` after changing the knowledge base.
 import { retrieve } from "../lib/retrieve";
 
-const cases: [string, string][] = [
+const K = 6;
+
+// Each case lists the chunk(s) a good answer needs; every one must be retrieved.
+const cases: [string, string | string[]][] = [
   ["Does he have iOS experience?", "professional-experience--cgi-software-engineer-consultant-may-2026-dec-2026"],
   ["What did he do at CGI?", "professional-experience--cgi-software-engineer-consultant-may-2026-dec-2026"],
   ["Has he worked with Kotlin or Android?", "professional-experience--lads-technologies-software-engineer-jan-2022-dec-2022"],
@@ -21,19 +24,28 @@ const cases: [string, string][] = [
   ["How fast does he learn new tech?", "recruiter-faq--how-quickly-does-he-learn-new-technologies"],
   ["What testing frameworks does he use?", "skills--testing-and-quality"],
   ["How can I contact him?", "profile--contact"],
+  [
+    "Does he know Java or C#?",
+    [
+      "engineering-projects--miniexchange-java-order-matching-engine-personal-learning-project-in-progress",
+      "engineering-projects--harborsafe-boat-handling-simulator-with-reporting-personal-project",
+    ],
+  ],
 ];
 
 async function main() {
   let hits = 0;
-  for (const [q, expected] of cases) {
-    const res = await retrieve(q, 4);
+  for (const [q, exp] of cases) {
+    const expected = Array.isArray(exp) ? exp : [exp];
+    const res = await retrieve(q, K);
     const ids = res.filter((r) => r.score > 0).map((r) => r.id);
-    const rank = ids.indexOf(expected);
-    const ok = rank >= 0;
+    const ranks = expected.map((e) => ids.indexOf(e) + 1);
+    const ok = ranks.every((r) => r > 0);
     hits += ok ? 1 : 0;
-    console.log(`${ok ? "PASS" : "FAIL"}  rank=${ok ? rank + 1 : "-"}  ${q}${ok ? "" : `\n      got: ${ids.join(", ")}`}`);
+    const rankText = ranks.map((r) => (r ? r : "-")).join("+");
+    console.log(`${ok ? "PASS" : "FAIL"}  rank=${rankText}  ${q}${ok ? "" : `\n      got: ${ids.join(", ")}`}`);
   }
-  console.log(`\nRecall@4: ${hits}/${cases.length}`);
+  console.log(`\nRecall@${K}: ${hits}/${cases.length}`);
   if (hits < cases.length) process.exitCode = 1;
 }
 main();

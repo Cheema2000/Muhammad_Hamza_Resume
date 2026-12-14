@@ -54,7 +54,7 @@ export async function POST(req: Request) {
   // "what did he test there?" still find the right section.
   const userTurns = messages.filter((m) => m.role === "user").map((m) => m.content);
   const query = userTurns.slice(-2).join(" \n");
-  const context = await retrieve(query, 4);
+  const context = await retrieve(query, 6);
 
   const client = new Anthropic();
   const stream = client.messages.stream({

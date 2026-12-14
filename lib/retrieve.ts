@@ -1,4 +1,4 @@
-import { BM25 } from "./bm25";
+import { BM25, tokenize } from "./bm25";
 import type { Chunk } from "./chunk";
 import { embedQuery } from "./embeddings";
 import index from "./generated/index.json";
@@ -11,6 +11,24 @@ const bm25 = new BM25(chunks.map((c) => `${c.section} ${c.section} ${c.text}`));
 // The overview is always given to the model, so it can introduce Muhammad
 // and point to his email even when retrieval finds nothing specific.
 const PINNED_ID = "profile--overview";
+
+// A question like "Does he know Java or C#?" asks two things. Fusion favours
+// chunks that mention both in passing (FAQ, skill lists) over the chunk about
+// each one, so for a multi-part question each part's best keyword match is
+// guaranteed a place in the results.
+function questionParts(query: string): string[] {
+  const parts = query.split(/\s*(?:\bor\b|\band\b|,|\/)\s*/i).filter((p) => tokenize(p).length);
+  return parts.length > 1 ? parts : [];
+}
+
+function bestKeywordMatch(part: string): number | undefined {
+  const s = bm25.score(part);
+  let best = -1;
+  s.forEach((v, i) => {
+    if (v > 0 && (best < 0 || v > s[best])) best = i;
+  });
+  return best >= 0 ? best : undefined;
+}
 
 export type Retrieved = Chunk & { score: number };
 
@@ -54,6 +72,16 @@ export async function retrieve(query: string, k = 4): Promise<Retrieved[]> {
 
   const strip = ({ embedding: _e, ...c }: Chunk): Chunk => c;
   const top = [...fused.entries()].sort((a, b) => b[1] - a[1]).slice(0, k);
+
+  const required = [...new Set(questionParts(query).map(bestKeywordMatch))].filter((i) => i !== undefined);
+  for (const i of required) {
+    if (top.some(([j]) => j === i)) continue;
+    // Replace the weakest result that is not itself required.
+    const weakest = top.findLastIndex(([j]) => !required.includes(j));
+    const entry: [number, number] = [i, fused.get(i) ?? 1e-6];
+    if (weakest >= 0 && top.length >= k) top[weakest] = entry;
+    else top.push(entry);
+  }
   const result: Retrieved[] = top.map(([i, score]) => ({ ...strip(chunks[i]), score }));
 
   const pinned = chunks.find((c) => c.id === PINNED_ID);
