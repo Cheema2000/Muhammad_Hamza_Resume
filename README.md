@@ -1,4 +1,4 @@
-# Ask Hamza: an AI resume you can talk to
+# Ask Hamza: an AI resume you can talk to https://muhammad-hamza-resume.vercel.app/
 
 **Instead of scanning a PDF, ask my resume a question.** "Does he know Java or C#?", "What did he do at CGI?", "Has he built anything with LLMs?" Each question gets a short answer grounded in my real experience, with the sources it came from.
 
